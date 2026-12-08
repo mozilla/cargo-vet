@@ -78,7 +78,8 @@ impl VetVersion {
                 } else {
                     Ok(VetVersion {
                         semver: ver.trim_end().parse()?,
-                        git_rev: Some(hash.to_owned()),
+                        // Cargo.lock records lowercase hashes.
+                        git_rev: Some(hash.to_ascii_lowercase()),
                     })
                 }
             } else {
@@ -1558,6 +1559,17 @@ mod test {
                 semver: "1.0.1".parse().unwrap(),
                 git_rev: Some("00112233445566778899aabbccddeeff00112233".into())
             }
+        );
+
+        let upper =
+            VetVersion::parse("1.0.1@git:00112233445566778899AABBCCDDEEFF00112233").unwrap();
+        assert_eq!(
+            upper,
+            VetVersion::parse("1.0.1@git:00112233445566778899aabbccddeeff00112233").unwrap()
+        );
+        assert_eq!(
+            upper.to_string(),
+            "1.0.1@git:00112233445566778899aabbccddeeff00112233"
         );
 
         match VetVersion::parse("1.0.1@git:00112233445566778899aabbccddeeff0011223g") {
