@@ -2,7 +2,8 @@
 
 * Debug log are further sanitized of sensitive git credentials (namely, the output of `git
   credential fill`). These could be accidentally leaked into logs if the logging verbosity is
-  increased (`--verbose debug` or `--verbose trace`) and `--use-git-credentials` is passed.
+  increased (`--verbose debug` or `--verbose trace`) and `--use-git-credentials` is passed. (#717)
+* Normalize git revision hashes to lowercase. (#714)
 
 # Version 0.10.4 (2026-11-17)
 
