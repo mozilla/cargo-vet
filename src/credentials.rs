@@ -164,7 +164,6 @@ pub async fn get_credentials_from_git(
 
     // Execute git credential fill
     let credential_output = execute_git_credential_fill(&credential_input).await?;
-    debug!("Credential output:\n{:?}", credential_output);
 
     // Parse the output if we got one
     let output = match credential_output {
