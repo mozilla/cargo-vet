@@ -224,7 +224,6 @@ dependencies = [
  "cargo_metadata",
  "chrono",
  "clap",
- "clap-cargo",
  "console",
  "crates-index",
  "dirs",
@@ -245,7 +244,6 @@ dependencies = [
  "similar",
  "tar",
  "tempfile",
- "textwrap 0.16.2",
  "thiserror 2.0.12",
  "tokio",
  "toml",
@@ -323,16 +321,6 @@ checksum = "fd60e63e9be68e5fb56422e397cf9baddded06dae1d2e523401542383bc72a9f"
 dependencies = [
  "clap_builder",
  "clap_derive",
-]
-
-[[package]]
-name = "clap-cargo"
-version = "0.15.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d546f0e84ff2bfa4da1ce9b54be42285767ba39c688572ca32412a09a73851e5"
-dependencies = [
- "anstyle",
- "clap",
 ]
 
 [[package]]
@@ -1108,7 +1096,7 @@ dependencies = [
  "supports-hyperlinks",
  "supports-unicode",
  "terminal_size",
- "textwrap 0.15.0",
+ "textwrap",
  "thiserror 1.0.69",
  "unicode-width",
 ]
@@ -1898,12 +1886,6 @@ dependencies = [
  "unicode-linebreak",
  "unicode-width",
 ]
-
-[[package]]
-name = "textwrap"
-version = "0.16.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c13547615a44dc9c452a8a534638acdf07120d4b6847c8178705da06306a3057"
 
 [[package]]
 name = "thiserror"
