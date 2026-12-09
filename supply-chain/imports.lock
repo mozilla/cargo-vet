@@ -57,8 +57,8 @@ user-id = 55123
 user-login = "rust-lang-owner"
 
 [[publisher.cargo-util-schemas]]
-version = "0.2.0"
-when = "2024-03-21"
+version = "0.8.2"
+when = "2025-06-26"
 user-id = 55123
 user-login = "rust-lang-owner"
 
@@ -70,13 +70,6 @@ trusted-publisher = "github:rust-lang/cc-rs"
 [[publisher.clap]]
 version = "4.5.39"
 when = "2025-05-27"
-user-id = 6743
-user-login = "epage"
-user-name = "Ed Page"
-
-[[publisher.clap-cargo]]
-version = "0.15.2"
-when = "2025-01-14"
 user-id = 6743
 user-login = "epage"
 user-name = "Ed Page"
@@ -910,14 +903,14 @@ who = "Nick Fitzgerald <fitzgen@gmail.com>"
 criteria = "safe-to-deploy"
 user-id = 696 # Nick Fitzgerald (fitzgen)
 start = "2019-03-16"
-end = "2026-08-21"
+end = "2027-12-09"
 
 [[audits.bytecodealliance.wildcard-audits.wit-bindgen-rt]]
 who = "Alex Crichton <alex@alexcrichton.com>"
 criteria = "safe-to-deploy"
 user-id = 73222 # wasmtime-publish
 start = "2023-01-01"
-end = "2026-06-03"
+end = "2027-12-09"
 notes = """
 The Bytecode Alliance uses the `wasmtime-publish` crates.io account to automate
 publication of this crate from CI. This repository requires all PRs are reviewed
@@ -1711,12 +1704,12 @@ notes = "All code written or reviewed by Manish"
 aggregated-from = "https://raw.githubusercontent.com/mozilla-firefox/firefox/main/supply-chain/audits.toml"
 
 [[audits.mozilla.wildcard-audits.utf8_iter]]
-who = "Makoto Kato <m_kato@ga2.so-net.ne.jp>"
+who = "Henri Sivonen <hsivonen@hsivonen.fi>"
 criteria = "safe-to-deploy"
 user-id = 4484 # Henri Sivonen (hsivonen)
 start = "2022-04-19"
-end = "2024-06-16"
-notes = "Maintained by Henri Sivonen who works at Mozilla."
+end = "2027-10-30"
+notes = "I wrote this crate."
 aggregated-from = "https://raw.githubusercontent.com/mozilla-firefox/firefox/main/supply-chain/audits.toml"
 
 [[audits.mozilla.audits.autocfg]]
