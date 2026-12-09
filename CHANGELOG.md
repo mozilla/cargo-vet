@@ -4,6 +4,7 @@
   credential fill`). These could be accidentally leaked into logs if the logging verbosity is
   increased (`--verbose debug` or `--verbose trace`) and `--use-git-credentials` is passed. (#717)
 * Normalize git revision hashes to lowercase. (#714)
+* MSRV has been updated to 1.86.
 
 # Version 0.10.4 (2026-11-17)
 
