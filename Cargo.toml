@@ -1,6 +1,6 @@
 [package]
 name = "cargo-vet"
-version = "0.10.4"
+version = "0.10.5"
 edition = "2021"
 authors = ["Bobby Holley <bobbyholley@gmail.com>"]
 license = "Apache-2.0/MIT"
