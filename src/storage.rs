@@ -816,7 +816,8 @@ impl Store {
         };
 
         // Re-run import_publisher_versions to ensure that we have all publisher
-        // information for any potential wildcard audit imports.
+        // information for any potential wildcard audit imports. There are no
+        // live imports to update if `--locked` was passed.
         // Note: This is the only reason we need mutable access to the store.
         // XXX: Consider limiting further to only packages which are currently
         // failing to vet?
@@ -826,17 +827,19 @@ impl Store {
             .flat_map(|(_, _, audits_file)| audits_file.wildcard_audits.keys())
             .cloned()
             .collect::<FastSet<_>>();
-        import_publisher_versions(
-            &cfg.metadata,
-            network,
-            cache,
-            &wildcard_packages,
-            false,
-            &self.config,
-            &self.imports,
-            self.live_imports.as_mut().unwrap(),
-        )
-        .await?;
+        if let Some(live_imports) = &mut self.live_imports {
+            import_publisher_versions(
+                &cfg.metadata,
+                network,
+                cache,
+                &wildcard_packages,
+                false,
+                &self.config,
+                &self.imports,
+                live_imports,
+            )
+            .await?;
+        }
 
         Ok(registry_entries)
     }
