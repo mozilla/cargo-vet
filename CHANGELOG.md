@@ -1,5 +1,7 @@
 # Unreleased
 
+* `cargo vet suggest --locked` no longer panics while fetching registry audits. (#706)
+
 # Version 0.10.5 (2026-12-09)
 
 * Debug log are further sanitized of sensitive git credentials (namely, the output of `git
