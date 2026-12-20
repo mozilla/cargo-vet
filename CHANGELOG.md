@@ -1,6 +1,8 @@
 # Unreleased
 
 * `cargo vet suggest --locked` no longer panics while fetching registry audits. (#706)
+* `trusted` entries are sorted by `aggregated-from` before `start`/`end`, so entries from one
+  aggregated source stay together when their dates change. (#716)
 
 # Version 0.10.5 (2026-12-09)
 

@@ -257,3 +257,37 @@ fn test_merge_audits_files_custom_criteria_conflict() {
     let output = mock_aggregate(audits_files);
     assert_snapshot!(output);
 }
+
+#[test]
+fn test_merge_audits_files_trusted_grouped_by_source() {
+    // Two sources trust the same publisher for the same crate with different
+    // dates. The aggregated entries are ordered by source (`aggregated-from`)
+    // before their dates, so a source renewing its dates doesn't move its
+    // entry past the other source's.
+    let _enter = TEST_RUNTIME.enter();
+
+    let entry = |start_months_ago: u32| TrustEntry {
+        start: mock_months_ago(start_months_ago).date_naive().into(),
+        ..trusted_entry(1, SAFE_TO_DEPLOY)
+    };
+    let audits_file = |entry: TrustEntry| AuditsFile {
+        criteria: [].into_iter().collect(),
+        wildcard_audits: [].into_iter().collect(),
+        audits: [].into_iter().collect(),
+        trusted: [("package1".to_owned(), vec![entry])].into_iter().collect(),
+    };
+
+    let audits_files = vec![
+        (
+            "https://source1.example.com/supply_chain/audits.toml".to_owned(),
+            audits_file(entry(1)),
+        ),
+        (
+            "https://source2.example.com/supply_chain/audits.toml".to_owned(),
+            audits_file(entry(6)),
+        ),
+    ];
+
+    let output = mock_aggregate(audits_files);
+    assert_snapshot!(output);
+}
