@@ -3,6 +3,7 @@ use std::io::{BufRead, BufReader};
 use std::ops::Deref;
 use std::panic::panic_any;
 use std::process::Stdio;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime};
 use std::{fs::File, io, panic, path::PathBuf};
@@ -187,6 +188,14 @@ fn set_report_errors_as_json(out: Arc<dyn Out>) {
     }));
 }
 
+/// Set once logging goes to stderr (no `--log-file`) with errors enabled.
+///
+/// tracing-subscriber 0.3.20 and later escape ANSI sequences inside log
+/// messages, so a colored miette report sent through `error!` shows up as
+/// literal `\x1b[31m` text. In that case the report is written to stderr
+/// directly instead, in the same `ERROR <report>` layout the log line had.
+static REPORT_ERRORS_TO_STDERR: AtomicBool = AtomicBool::new(false);
+
 fn report_error(error: &miette::Report) {
     {
         let guard = REPORT_ERROR.lock().unwrap();
@@ -195,7 +204,12 @@ fn report_error(error: &miette::Report) {
             return;
         }
     }
-    error!("{:?}", error);
+    if REPORT_ERRORS_TO_STDERR.load(Ordering::Relaxed) {
+        let level = console::style("ERROR").red().for_stderr();
+        MULTIPROGRESS.suspend(|| eprintln!("{level} {error:?}"));
+    } else {
+        error!("{:?}", error);
+    }
 }
 
 fn main() -> Result<(), ()> {
@@ -260,6 +274,7 @@ fn real_main() -> Result<(), miette::Report> {
             .with_ansi(console::colors_enabled_stderr())
             .with_writer(StderrLogWriter::new)
             .init();
+        REPORT_ERRORS_TO_STDERR.store(cli.verbose != VetLevelFilter::Off, Ordering::Relaxed);
     }
 
     // Control how errors are formatted by setting the miette hook. This will
