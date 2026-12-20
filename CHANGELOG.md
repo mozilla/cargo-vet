@@ -1,6 +1,7 @@
 # Unreleased
 
 * `cargo vet suggest --locked` no longer panics while fetching registry audits. (#706)
+* The pager no longer overrides `LESS` and `LV` when they are already set, matching git. (#616)
 
 # Version 0.10.5 (2026-12-09)
 

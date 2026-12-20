@@ -297,10 +297,22 @@ fn pager_command(out: &dyn Out) -> Option<Command> {
     cmd.arg("-c")
         .arg(format!("{git_pager} \"$@\""))
         .arg(git_pager);
-    // These environment variables are hard-coded into `git` at build
-    // time, and are required to support colors in `less`.
-    cmd.env("LESS", "FRX").env("LV", "-c");
+    cmd.envs(pager_env_defaults(|name| std::env::var_os(name).is_some()));
     Some(cmd)
+}
+
+/// These environment variables are hard-coded into `git` at build time, and
+/// are required to support colors in `less`. Like git, only set the ones the
+/// user hasn't set already, so that e.g. a custom `LESS` is respected.
+const PAGER_ENV: &[(&str, &str)] = &[("LESS", "FRX"), ("LV", "-c")];
+
+/// Returns the entries of [`PAGER_ENV`] that `is_set` reports as unset.
+fn pager_env_defaults(is_set: impl Fn(&str) -> bool) -> Vec<(&'static str, &'static str)> {
+    PAGER_ENV
+        .iter()
+        .copied()
+        .filter(|(name, _)| !is_set(name))
+        .collect()
 }
 
 pub struct Pager<'a> {
@@ -358,5 +370,27 @@ impl io::Write for Pager<'_> {
             Some(child) => child.stdin.as_mut().unwrap().flush(),
             None => Ok(()),
         }
+    }
+}
+
+#[cfg(test)]
+mod pager_env_tests {
+    use super::pager_env_defaults;
+
+    #[test]
+    fn sets_all_defaults_when_unset() {
+        assert_eq!(
+            pager_env_defaults(|_| false),
+            vec![("LESS", "FRX"), ("LV", "-c")]
+        );
+    }
+
+    #[test]
+    fn keeps_variables_the_user_already_set() {
+        assert_eq!(
+            pager_env_defaults(|name| name == "LESS"),
+            vec![("LV", "-c")]
+        );
+        assert_eq!(pager_env_defaults(|_| true), vec![]);
     }
 }
