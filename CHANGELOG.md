@@ -1,6 +1,8 @@
 # Unreleased
 
 * `cargo vet suggest --locked` no longer panics while fetching registry audits. (#706)
+* Errors are shown in color again instead of with literal `\x1b[31m` escape codes in terminals
+  that support color. (#687)
 
 # Version 0.10.5 (2026-12-09)
 

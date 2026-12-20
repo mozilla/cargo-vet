@@ -252,6 +252,33 @@ fn test_project_bad_certify_human() {
 }
 
 #[test]
+fn test_project_bad_certify_human_color() {
+    // With colors forced on, the error report must keep real ANSI escapes.
+    // tracing-subscriber escapes them inside log messages, which used to
+    // print them as literal `\x1b[31m` text (#687).
+    let output = test_project_command(Some("certify"))
+        .arg("asdfsdfs")
+        .env("CLICOLOR_FORCE", "1")
+        .env_remove("NO_COLOR")
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .output()
+        .unwrap();
+
+    let stderr = String::from_utf8(output.stderr).unwrap();
+    assert!(stderr.contains('\x1b'), "no ANSI escape in: {stderr:?}");
+    assert!(
+        !stderr.contains("\\x1b"),
+        "escaped ANSI code in: {stderr:?}"
+    );
+    assert!(
+        stderr.contains("'asdfsdfs' isn't one of your foreign packages"),
+        "{stderr:?}"
+    );
+    assert!(!output.status.success(), "{}", output.status);
+}
+
+#[test]
 fn test_project_bad_certify_json() {
     let output = test_project_command(Some("certify"))
         .arg("--output-format=json")
