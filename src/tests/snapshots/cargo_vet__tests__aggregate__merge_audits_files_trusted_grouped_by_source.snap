@@ -1,0 +1,21 @@
+---
+source: src/tests/aggregate.rs
+expression: output
+---
+
+[audits]
+
+[[trusted.package1]]
+criteria = "safe-to-deploy"
+user-id = 1
+start = "2022-12-01"
+end = "2023-01-01"
+aggregated-from = "https://source1.example.com/supply_chain/audits.toml"
+
+[[trusted.package1]]
+criteria = "safe-to-deploy"
+user-id = 1
+start = "2022-07-01"
+end = "2023-01-01"
+aggregated-from = "https://source2.example.com/supply_chain/audits.toml"
+

@@ -559,7 +559,7 @@ impl WildcardEntry {
 /// crates.io publication time and user-id.
 ///
 /// Trusted crates will be reified in the imports.lock file when unlocked.
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
 pub struct TrustEntry {
     #[serde(with = "serialization::string_or_vec")]
     pub criteria: Vec<Spanned<CriteriaName>>,
@@ -573,6 +573,31 @@ pub struct TrustEntry {
     #[serde(with = "serialization::string_or_vec")]
     #[serde(default)]
     pub aggregated_from: Vec<Spanned<String>>,
+}
+
+/// Sort `aggregated-from` before `start`/`end`, so that in an aggregated file
+/// the entries from one source stay together when a source renews its dates.
+/// Field order (and so the serialized key order) is left as it is.
+impl cmp::PartialOrd for TrustEntry {
+    fn partial_cmp(&self, other: &TrustEntry) -> Option<cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl cmp::Ord for TrustEntry {
+    fn cmp<'a>(&'a self, other: &'a TrustEntry) -> cmp::Ordering {
+        let tuple = |x: &'a TrustEntry| {
+            (
+                &x.criteria,
+                &x.source,
+                &x.aggregated_from,
+                &x.start,
+                &x.end,
+                &x.notes,
+            )
+        };
+        tuple(self).cmp(&tuple(other))
+    }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////
